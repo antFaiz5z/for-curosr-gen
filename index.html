@@ -22,6 +22,18 @@
                     <i class="fas fa-gas-pump"></i>
                     <span>油耗电耗计算器</span>
                 </li>
+                <li class="menu-item" data-tool="base-converter">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>进制转换器</span>
+                </li>
+                <li class="menu-item" data-tool="color-converter">
+                    <i class="fas fa-palette"></i>
+                    <span>色值转换器</span>
+                </li>
+                <li class="menu-item" data-tool="bezier-curve">
+                    <i class="fas fa-chart-line"></i>
+                    <span>贝塞尔曲线</span>
+                </li>
                 <li class="menu-item" data-tool="coming-soon">
                     <i class="fas fa-clock"></i>
                     <span>更多工具开发中...</span>
@@ -35,145 +47,446 @@
 
         <!-- 主内容区域 -->
         <main class="main-content-wrapper">
+            <!-- 油耗电耗计算器 -->
             <div class="tool-container" id="fuel-calculator">
                 <header class="header">
                     <h1><i class="fas fa-calculator"></i> 油耗电耗计算器</h1>
                     <p class="subtitle">计算汽油车与电动车的每公里花费对比</p>
                 </header>
 
-        <main class="main-content">
-            <div class="input-section">
-                <div class="card">
-                    <h2><i class="fas fa-gas-pump"></i> 汽油车参数</h2>
-                    <div class="input-group">
-                        <label>汽油价格 (元/L)</label>
-                        <div class="gas-prices-container">
-                            <div class="gas-price-item">
-                                <label for="gasPrice92">92号</label>
-                                <input type="number" id="gasPrice92" value="7.8" step="0.1" min="0">
+                <div class="main-content">
+                    <div class="input-section">
+                        <div class="card">
+                            <h2><i class="fas fa-gas-pump"></i> 汽油车参数</h2>
+                            <div class="input-group">
+                                <label>汽油价格 (元/L)</label>
+                                <div class="gas-prices-container">
+                                    <div class="gas-price-item">
+                                        <label for="gasPrice92">92号</label>
+                                        <input type="number" id="gasPrice92" value="7.8" step="0.1" min="0">
+                                    </div>
+                                    <div class="gas-price-item">
+                                        <label for="gasPrice95">95号</label>
+                                        <input type="number" id="gasPrice95" value="8.5" step="0.1" min="0">
+                                    </div>
+                                    <div class="gas-price-item">
+                                        <label for="gasPrice98">98号</label>
+                                        <input type="number" id="gasPrice98" value="9.2" step="0.1" min="0">
+                                    </div>
+                                </div>
+                                <div class="price-input-container">
+                                    <button type="button" id="fetchOilPrice" class="fetch-btn">
+                                        <i class="fas fa-sync-alt"></i>
+                                        <span>获取实时油价</span>
+                                    </button>
+                                </div>
+                                <div class="price-info" id="priceInfo">
+                                    <span class="price-source">数据来源：聚合数据</span>
+                                    <span class="price-update-time" id="updateTime"></span>
+                                </div>
                             </div>
-                            <div class="gas-price-item">
-                                <label for="gasPrice95">95号</label>
-                                <input type="number" id="gasPrice95" value="8.5" step="0.1" min="0">
-                            </div>
-                            <div class="gas-price-item">
-                                <label for="gasPrice98">98号</label>
-                                <input type="number" id="gasPrice98" value="9.2" step="0.1" min="0">
+                            <div class="input-group">
+                                <label for="gasConsumption">百公里油耗 (L)</label>
+                                <input type="number" id="gasConsumption" value="8" step="0.1" min="0">
                             </div>
                         </div>
-                        <div class="price-input-container">
-                            <button type="button" id="fetchOilPrice" class="fetch-btn">
-                                <i class="fas fa-sync-alt"></i>
-                                <span>获取实时油价</span>
-                            </button>
-                        </div>
-                        <div class="price-info" id="priceInfo">
-                            <span class="price-source">数据来源：聚合数据</span>
-                            <span class="price-update-time" id="updateTime"></span>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="gasConsumption">百公里油耗 (L)</label>
-                        <input type="number" id="gasConsumption" value="8" step="0.1" min="0">
-                    </div>
-                </div>
 
-                <div class="card">
-                    <h2><i class="fas fa-charging-station"></i> 电动车参数</h2>
-                    <div class="input-group">
-                        <label for="electricPrice">家用充电电费 (元/kWh)</label>
-                        <input type="number" id="electricPrice" value="0.5" step="0.01" min="0">
+                        <div class="card">
+                            <h2><i class="fas fa-charging-station"></i> 电动车参数</h2>
+                            <div class="input-group">
+                                <label for="electricPrice">家用充电电费 (元/kWh)</label>
+                                <input type="number" id="electricPrice" value="0.5" step="0.01" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="electricConsumptionMin">百公里电耗最小值 (kWh)</label>
+                                <input type="number" id="electricConsumptionMin" value="12" step="0.1" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="electricConsumptionMax">百公里电耗最大值 (kWh)</label>
+                                <input type="number" id="electricConsumptionMax" value="14" step="0.1" min="0">
+                            </div>
+                        </div>
                     </div>
-                    <div class="input-group">
-                        <label for="electricConsumptionMin">百公里电耗最小值 (kWh)</label>
-                        <input type="number" id="electricConsumptionMin" value="12" step="0.1" min="0">
-                    </div>
-                    <div class="input-group">
-                        <label for="electricConsumptionMax">百公里电耗最大值 (kWh)</label>
-                        <input type="number" id="electricConsumptionMax" value="14" step="0.1" min="0">
+
+                    <div class="results-section">
+                        <div class="card results-card">
+                            <h2><i class="fas fa-chart-line"></i> 计算结果</h2>
+                            
+                            <div class="result-item">
+                                <div class="result-label">
+                                    <i class="fas fa-gas-pump"></i>
+                                    <span>汽油车每公里花费</span>
+                                </div>
+                                <div class="result-values">
+                                    <div class="gas-cost-item">
+                                        <span class="gas-type">92号</span>
+                                        <span class="gas-cost" id="gasCost92">¥0.62</span>
+                                    </div>
+                                    <div class="gas-cost-item">
+                                        <span class="gas-type">95号</span>
+                                        <span class="gas-cost" id="gasCost95">¥0.68</span>
+                                    </div>
+                                    <div class="gas-cost-item">
+                                        <span class="gas-type">98号</span>
+                                        <span class="gas-cost" id="gasCost98">¥0.74</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-item">
+                                <div class="result-label">
+                                    <i class="fas fa-charging-station"></i>
+                                    <span>电动车每公里花费</span>
+                                </div>
+                                <div class="result-value" id="electricCost">¥0.06 - ¥0.07</div>
+                            </div>
+
+                            <div class="comparison-section">
+                                <h3>成本对比</h3>
+                                <div class="comparison-bar">
+                                    <div class="bar-label">92号汽油</div>
+                                    <div class="bar-container">
+                                        <div class="bar gas-bar-92" id="gasBar92"></div>
+                                        <span class="bar-value" id="gasBarValue92">¥0.62</span>
+                                    </div>
+                                </div>
+                                <div class="comparison-bar">
+                                    <div class="bar-label">95号汽油</div>
+                                    <div class="bar-container">
+                                        <div class="bar gas-bar-95" id="gasBar95"></div>
+                                        <span class="bar-value" id="gasBarValue95">¥0.68</span>
+                                    </div>
+                                </div>
+                                <div class="comparison-bar">
+                                    <div class="bar-label">98号汽油</div>
+                                    <div class="bar-container">
+                                        <div class="bar gas-bar-98" id="gasBar98"></div>
+                                        <span class="bar-value" id="gasBarValue98">¥0.74</span>
+                                    </div>
+                                </div>
+                                <div class="comparison-bar">
+                                    <div class="bar-label">电动车</div>
+                                    <div class="bar-container">
+                                        <div class="bar electric-bar" id="electricBar"></div>
+                                        <span class="bar-value" id="electricBarValue">¥0.06-0.07</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="savings-section">
+                                <div class="savings-item">
+                                    <i class="fas fa-piggy-bank"></i>
+                                    <span>每公里节省</span>
+                                    <span class="savings-value" id="savingsPerKm">¥0.61</span>
+                                </div>
+                                <div class="savings-item">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>年节省 (按1万公里/年)</span>
+                                    <span class="savings-value" id="savingsPerYear">¥6,100</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <div class="results-section">
-                <div class="card results-card">
-                    <h2><i class="fas fa-chart-line"></i> 计算结果</h2>
+            
+            <!-- 进制转换器容器 -->
+            <div class="tool-container hidden" id="base-converter">
+                <header class="header">
+                    <h1><i class="fas fa-exchange-alt"></i> 进制转换器</h1>
+                    <p class="subtitle">二进制、十进制、十六进制相互转换</p>
+                </header>
+                
+                <div class="converter-content">
+                    <div class="converter-card">
+                        <div class="converter-section">
+                            <h3><i class="fas fa-binary"></i> 二进制</h3>
+                            <div class="input-group">
+                                <input type="text" id="binaryInput" placeholder="输入二进制数" class="converter-input">
+                                <button class="copy-btn" data-target="binaryInput">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="converter-section">
+                            <h3><i class="fas fa-hashtag"></i> 十进制</h3>
+                            <div class="input-group">
+                                <input type="text" id="decimalInput" placeholder="输入十进制数" class="converter-input">
+                                <button class="copy-btn" data-target="decimalInput">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="converter-section">
+                            <h3><i class="fas fa-hashtag"></i> 十六进制</h3>
+                            <div class="input-group">
+                                <input type="text" id="hexInput" placeholder="输入十六进制数" class="converter-input">
+                                <button class="copy-btn" data-target="hexInput">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="converter-info">
+                            <div class="info-item">
+                                <i class="fas fa-info-circle"></i>
+                                <span>修改任意输入框，其他进制会自动转换</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-mouse-pointer"></i>
+                                <span>点击复制按钮可复制对应数值</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 色值转换器容器 -->
+            <div class="tool-container hidden" id="color-converter">
+                <header class="header">
+                    <h1><i class="fas fa-palette"></i> 色值转换器</h1>
+                    <p class="subtitle">RGB、CMYK颜色转换与色盘选择</p>
+                </header>
+                
+                <div class="color-converter-content">
+                    <div class="color-input-section">
+                        <div class="card">
+                            <h2><i class="fas fa-sliders-h"></i> ARGB 输入</h2>
+                            <div class="argb-inputs">
+                                <div class="color-input-group">
+                                    <label for="alphaInput">A (0-255)</label>
+                                    <input type="number" id="alphaInput" min="0" max="255" value="255">
+                                    <div class="color-slider">
+                                        <input type="range" id="alphaSlider" min="0" max="255" value="255">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label for="redInput">R (0-255)</label>
+                                    <input type="number" id="redInput" min="0" max="255" value="255">
+                                    <div class="color-slider">
+                                        <input type="range" id="redSlider" min="0" max="255" value="255">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label for="greenInput">G (0-255)</label>
+                                    <input type="number" id="greenInput" min="0" max="255" value="128">
+                                    <div class="color-slider">
+                                        <input type="range" id="greenSlider" min="0" max="255" value="128">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label for="blueInput">B (0-255)</label>
+                                    <input type="number" id="blueInput" min="0" max="255" value="0">
+                                    <div class="color-slider">
+                                        <input type="range" id="blueSlider" min="0" max="255" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h2><i class="fas fa-palette"></i> CMYK 输入</h2>
+                            <div class="cmyk-inputs">
+                                <div class="color-input-group">
+                                    <label for="cyanInput">C (0-100%)</label>
+                                    <input type="number" id="cyanInput" min="0" max="100" value="0" step="0.1">
+                                    <div class="color-slider">
+                                        <input type="range" id="cyanSlider" min="0" max="100" value="0" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label for="magentaInput">M (0-100%)</label>
+                                    <input type="number" id="magentaInput" min="0" max="100" value="50" step="0.1">
+                                    <div class="color-slider">
+                                        <input type="range" id="magentaSlider" min="0" max="100" value="50" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label for="yellowInput">Y (0-100%)</label>
+                                    <input type="number" id="yellowInput" min="0" max="100" value="100" step="0.1">
+                                    <div class="color-slider">
+                                        <input type="range" id="yellowSlider" min="0" max="100" value="100" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label for="blackInput">K (0-100%)</label>
+                                    <input type="number" id="blackInput" min="0" max="100" value="0" step="0.1">
+                                    <div class="color-slider">
+                                        <input type="range" id="blackSlider" min="0" max="100" value="0" step="0.1">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     
-                    <div class="result-item">
-                        <div class="result-label">
-                            <i class="fas fa-gas-pump"></i>
-                            <span>汽油车每公里花费</span>
-                        </div>
-                        <div class="result-values">
-                            <div class="gas-cost-item">
-                                <span class="gas-type">92号</span>
-                                <span class="gas-cost" id="gasCost92">¥0.62</span>
-                            </div>
-                            <div class="gas-cost-item">
-                                <span class="gas-type">95号</span>
-                                <span class="gas-cost" id="gasCost95">¥0.68</span>
-                            </div>
-                            <div class="gas-cost-item">
-                                <span class="gas-type">98号</span>
-                                <span class="gas-cost" id="gasCost98">¥0.74</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="result-item">
-                        <div class="result-label">
-                            <i class="fas fa-charging-station"></i>
-                            <span>电动车每公里花费</span>
-                        </div>
-                        <div class="result-value" id="electricCost">¥0.06 - ¥0.07</div>
-                    </div>
-
-                    <div class="comparison-section">
-                        <h3>成本对比</h3>
-                        <div class="comparison-bar">
-                            <div class="bar-label">92号汽油</div>
-                            <div class="bar-container">
-                                <div class="bar gas-bar-92" id="gasBar92"></div>
-                                <span class="bar-value" id="gasBarValue92">¥0.62</span>
-                            </div>
-                        </div>
-                        <div class="comparison-bar">
-                            <div class="bar-label">95号汽油</div>
-                            <div class="bar-container">
-                                <div class="bar gas-bar-95" id="gasBar95"></div>
-                                <span class="bar-value" id="gasBarValue95">¥0.68</span>
-                            </div>
-                        </div>
-                        <div class="comparison-bar">
-                            <div class="bar-label">98号汽油</div>
-                            <div class="bar-container">
-                                <div class="bar gas-bar-98" id="gasBar98"></div>
-                                <span class="bar-value" id="gasBarValue98">¥0.74</span>
+                    <div class="color-display-section">
+                        <div class="card">
+                            <h2><i class="fas fa-eye"></i> 颜色预览</h2>
+                            <div class="color-preview">
+                                <div class="color-display" id="colorDisplay"></div>
+                                <div class="color-info">
+                                    <div class="color-value">
+                                        <span class="label">ARGB:</span>
+                                        <span class="value" id="argbValue">argb(255, 255, 128, 0)</span>
+                                        <button class="copy-btn" data-target="argbValue">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <div class="color-value">
+                                        <span class="label">RGB:</span>
+                                        <span class="value" id="rgbValue">rgb(255, 128, 0)</span>
+                                        <button class="copy-btn" data-target="rgbValue">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <div class="color-value">
+                                        <span class="label">HEX:</span>
+                                        <span class="value" id="hexValue">#FF8000</span>
+                                        <button class="copy-btn" data-target="hexValue">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <div class="color-value">
+                                        <span class="label">CMYK:</span>
+                                        <span class="value" id="cmykValue">cmyk(0%, 50%, 100%, 0%)</span>
+                                        <button class="copy-btn" data-target="cmykValue">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <div class="color-value">
+                                        <span class="label">HSL:</span>
+                                        <span class="value" id="hslValue">hsl(30, 100%, 50%)</span>
+                                        <button class="copy-btn" data-target="hslValue">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="comparison-bar">
-                            <div class="bar-label">电动车</div>
-                            <div class="bar-container">
-                                <div class="bar electric-bar" id="electricBar"></div>
-                                <span class="bar-value" id="electricBarValue">¥0.06-0.07</span>
+                        
+                        <div class="card">
+                            <h2><i class="fas fa-palette"></i> 色盘选择器</h2>
+                            <div class="color-picker-container">
+                                <canvas id="colorPicker" width="300" height="200"></canvas>
+                                <div class="hue-slider">
+                                    <input type="range" id="hueSlider" min="0" max="360" value="30">
+                                </div>
+                                <div class="picker-info">
+                                    <span>点击色盘选择颜色</span>
+                                </div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="savings-section">
-                        <div class="savings-item">
-                            <i class="fas fa-piggy-bank"></i>
-                            <span>每公里节省</span>
-                            <span class="savings-value" id="savingsPerKm">¥0.61</span>
-                        </div>
-                        <div class="savings-item">
-                            <i class="fas fa-calendar-alt"></i>
-                            <span>年节省 (按1万公里/年)</span>
-                            <span class="savings-value" id="savingsPerYear">¥6,100</span>
+                    
+                    <div class="recommended-colors-section">
+                        <div class="card">
+                            <h2><i class="fas fa-star"></i> 推荐色值</h2>
+                            <div class="recommended-colors" id="recommendedColors">
+                                <!-- 推荐颜色将通过JavaScript动态生成 -->
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            
+            <!-- 贝塞尔曲线展示容器 -->
+            <div class="tool-container hidden" id="bezier-curve">
+                <header class="header">
+                    <h1><i class="fas fa-chart-line"></i> 贝塞尔曲线展示</h1>
+                    <p class="subtitle">交互式贝塞尔曲线绘制与参数调整</p>
+                </header>
+                
+                <div class="bezier-curve-content">
+                    <div class="curve-controls-section">
+                        <div class="card">
+                            <h2><i class="fas fa-sliders-h"></i> 曲线参数</h2>
+                            <div class="curve-type-selector">
+                                <label>曲线类型</label>
+                                <select id="curveType">
+                                    <option value="linear">线性贝塞尔曲线</option>
+                                    <option value="quadratic">二次贝塞尔曲线</option>
+                                    <option value="cubic">三次贝塞尔曲线</option>
+                                    <option value="quartic">四次贝塞尔曲线</option>
+                                </select>
+                            </div>
+                            
+                            <div class="control-points-container" id="controlPointsContainer">
+                                <!-- 控制点将通过JavaScript动态生成 -->
+                            </div>
+                            
+                            <div class="curve-options">
+                                <div class="option-group">
+                                    <label>
+                                        <input type="checkbox" id="showControlPoints" checked>
+                                        显示控制点
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" id="showControlLines" checked>
+                                        显示控制线
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" id="showCurvePoints">
+                                        显示曲线点
+                                    </label>
+                                </div>
+                                <div class="option-group">
+                                    <label>
+                                        <input type="number" id="curveSteps" value="100" min="10" max="500">
+                                        曲线精度
+                                    </label>
+                                </div>
+                            </div>
+                            
+
+                        </div>
+                        
+                        <div class="card">
+                            <h2><i class="fas fa-star"></i> 预设曲线</h2>
+                            <div class="preset-curves">
+                                <button class="preset-btn" data-preset="linear">线性</button>
+                                <button class="preset-btn" data-preset="quadratic">二次</button>
+                                <button class="preset-btn" data-preset="cubic">三次</button>
+                                <button class="preset-btn" data-preset="s-curve">S型曲线</button>
+                                <button class="preset-btn" data-preset="loop">环形曲线</button>
+                                <button class="preset-btn" data-preset="wave">波浪曲线</button>
+                                <button class="preset-btn" data-preset="spiral">螺旋曲线</button>
+                                <button class="preset-btn" data-preset="custom">自定义</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="curve-display-section">
+                        <div class="card">
+                            <h2><i class="fas fa-eye"></i> 曲线预览</h2>
+                            <div class="canvas-container">
+                                <canvas id="bezierCanvas" width="800" height="600"></canvas>
+                                <div class="canvas-info">
+                                    <span>点击并拖拽控制点调整曲线</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h2><i class="fas fa-info-circle"></i> 曲线信息</h2>
+                            <div class="curve-info">
+                                <div class="info-item">
+                                    <span class="label">曲线长度:</span>
+                                    <span class="value" id="curveLength">0.00</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">控制点数量:</span>
+                                    <span class="value" id="controlPointCount">2</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">曲线方程:</span>
+                                    <span class="value" id="curveEquation">B(t) = P₀(1-t) + P₁t</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             
             <!-- 占位工具容器 -->
