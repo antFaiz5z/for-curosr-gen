@@ -3,25 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>油耗电耗计算器</title>
+    <title>Futils - 实用工具集合</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1><i class="fas fa-calculator"></i> 油耗电耗计算器</h1>
-            <p class="subtitle">计算汽油车与电动车的每公里花费对比</p>
-        </header>
+    <div class="app-container">
+        <!-- 左侧菜单栏 -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-tools"></i> Futils</h2>
+                <p class="sidebar-subtitle">实用工具集合</p>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-tool="fuel-calculator">
+                    <i class="fas fa-gas-pump"></i>
+                    <span>油耗电耗计算器</span>
+                </li>
+                <li class="menu-item" data-tool="coming-soon">
+                    <i class="fas fa-clock"></i>
+                    <span>更多工具开发中...</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <p>© 2024 Futils</p>
+            </div>
+        </nav>
+
+        <!-- 主内容区域 -->
+        <main class="main-content-wrapper">
+            <div class="tool-container" id="fuel-calculator">
+                <header class="header">
+                    <h1><i class="fas fa-calculator"></i> 油耗电耗计算器</h1>
+                    <p class="subtitle">计算汽油车与电动车的每公里花费对比</p>
+                </header>
 
         <main class="main-content">
             <div class="input-section">
                 <div class="card">
                     <h2><i class="fas fa-gas-pump"></i> 汽油车参数</h2>
                     <div class="input-group">
-                        <label for="gasPrice">95号汽油单价 (元/L)</label>
-                        <input type="number" id="gasPrice" value="8.5" step="0.1" min="0">
+                        <label>汽油价格 (元/L)</label>
+                        <div class="gas-prices-container">
+                            <div class="gas-price-item">
+                                <label for="gasPrice92">92号</label>
+                                <input type="number" id="gasPrice92" value="7.8" step="0.1" min="0">
+                            </div>
+                            <div class="gas-price-item">
+                                <label for="gasPrice95">95号</label>
+                                <input type="number" id="gasPrice95" value="8.5" step="0.1" min="0">
+                            </div>
+                            <div class="gas-price-item">
+                                <label for="gasPrice98">98号</label>
+                                <input type="number" id="gasPrice98" value="9.2" step="0.1" min="0">
+                            </div>
+                        </div>
+                        <div class="price-input-container">
+                            <button type="button" id="fetchOilPrice" class="fetch-btn">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>获取实时油价</span>
+                            </button>
+                        </div>
+                        <div class="price-info" id="priceInfo">
+                            <span class="price-source">数据来源：聚合数据</span>
+                            <span class="price-update-time" id="updateTime"></span>
+                        </div>
                     </div>
                     <div class="input-group">
                         <label for="gasConsumption">百公里油耗 (L)</label>
@@ -55,7 +104,20 @@
                             <i class="fas fa-gas-pump"></i>
                             <span>汽油车每公里花费</span>
                         </div>
-                        <div class="result-value" id="gasCost">¥0.68</div>
+                        <div class="result-values">
+                            <div class="gas-cost-item">
+                                <span class="gas-type">92号</span>
+                                <span class="gas-cost" id="gasCost92">¥0.62</span>
+                            </div>
+                            <div class="gas-cost-item">
+                                <span class="gas-type">95号</span>
+                                <span class="gas-cost" id="gasCost95">¥0.68</span>
+                            </div>
+                            <div class="gas-cost-item">
+                                <span class="gas-type">98号</span>
+                                <span class="gas-cost" id="gasCost98">¥0.74</span>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="result-item">
@@ -69,10 +131,24 @@
                     <div class="comparison-section">
                         <h3>成本对比</h3>
                         <div class="comparison-bar">
-                            <div class="bar-label">汽油车</div>
+                            <div class="bar-label">92号汽油</div>
                             <div class="bar-container">
-                                <div class="bar gas-bar" id="gasBar"></div>
-                                <span class="bar-value" id="gasBarValue">¥0.68</span>
+                                <div class="bar gas-bar-92" id="gasBar92"></div>
+                                <span class="bar-value" id="gasBarValue92">¥0.62</span>
+                            </div>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="bar-label">95号汽油</div>
+                            <div class="bar-container">
+                                <div class="bar gas-bar-95" id="gasBar95"></div>
+                                <span class="bar-value" id="gasBarValue95">¥0.68</span>
+                            </div>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="bar-label">98号汽油</div>
+                            <div class="bar-container">
+                                <div class="bar gas-bar-98" id="gasBar98"></div>
+                                <span class="bar-value" id="gasBarValue98">¥0.74</span>
                             </div>
                         </div>
                         <div class="comparison-bar">
@@ -98,13 +174,27 @@
                     </div>
                 </div>
             </div>
+            </div>
+            
+            <!-- 占位工具容器 -->
+            <div class="tool-container hidden" id="coming-soon">
+                <header class="header">
+                    <h1><i class="fas fa-clock"></i> 更多工具开发中</h1>
+                    <p class="subtitle">敬请期待更多实用工具</p>
+                </header>
+                <div class="coming-soon-content">
+                    <div class="coming-soon-card">
+                        <i class="fas fa-tools"></i>
+                        <h2>更多工具正在开发中</h2>
+                        <p>我们正在为您开发更多实用的工具，敬请期待！</p>
+                    </div>
+                </div>
+            </div>
         </main>
-
-        <footer class="footer">
-            <p>© 2024 油耗电耗计算器 | 数据仅供参考，实际费用可能因地区、车型等因素而异</p>
-        </footer>
     </div>
 
+    <script src="config.js"></script>
+    <script src="api-keys.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

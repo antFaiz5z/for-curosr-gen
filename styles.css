@@ -21,6 +21,117 @@ body {
     overflow-x: hidden;
 }
 
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+.sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.sidebar-header {
+    padding: 0 30px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 30px;
+}
+
+.sidebar-header h2 {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-header h2 i {
+    color: #667eea;
+}
+
+.sidebar-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 30px;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.menu-item.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-left-color: #667eea;
+}
+
+.menu-item i {
+    font-size: 1.2rem;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 20px 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.main-content-wrapper {
+    flex: 1;
+    margin-left: 280px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.tool-container {
+    flex: 1;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.tool-container.hidden {
+    display: none;
+}
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -64,13 +175,13 @@ body {
 }
 
 .card {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
     border-radius: 20px;
     padding: 30px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
 
 .card:hover {
@@ -114,10 +225,116 @@ body {
     background: white;
 }
 
-.input-group input:focus {
+.input-group input:focus,
+.input-group select:focus {
     outline: none;
     border-color: #667eea;
     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.gas-prices-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.gas-price-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gas-price-item label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #4a5568;
+    text-align: center;
+}
+
+.gas-price-item input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    background: white;
+    text-align: center;
+}
+
+.gas-price-item input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* 油价获取按钮样式 */
+.price-input-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.price-input-container input {
+    flex: 1;
+}
+
+.fetch-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.fetch-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.fetch-btn:active {
+    transform: translateY(0);
+}
+
+.fetch-btn.loading {
+    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+    cursor: not-allowed;
+}
+
+.fetch-btn.loading i {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.price-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.price-source {
+    color: #667eea;
+    font-weight: 500;
+}
+
+.price-update-time {
+    color: #9ca3af;
 }
 
 .results-section {
@@ -160,6 +377,36 @@ body {
     color: #2d3748;
 }
 
+.result-values {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gas-cost-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.gas-cost-item:last-child {
+    border-bottom: none;
+}
+
+.gas-type {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.gas-cost {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
 .comparison-section {
     margin-top: 30px;
     padding-top: 30px;
@@ -198,8 +445,16 @@ body {
     min-width: 20px;
 }
 
-.gas-bar {
+.gas-bar-92 {
     background: linear-gradient(90deg, #ff6b6b, #ee5a52);
+}
+
+.gas-bar-95 {
+    background: linear-gradient(90deg, #ff8e53, #ff6b35);
+}
+
+.gas-bar-98 {
+    background: linear-gradient(90deg, #ff4757, #ff3742);
 }
 
 .electric-bar {
@@ -249,6 +504,47 @@ body {
     font-size: 0.9rem;
 }
 
+/* 更多工具开发中页面样式 */
+.coming-soon-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    padding: 40px 20px;
+}
+
+.coming-soon-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 60px 40px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 500px;
+    width: 100%;
+}
+
+.coming-soon-card i {
+    font-size: 4rem;
+    color: #667eea;
+    margin-bottom: 30px;
+    opacity: 0.8;
+}
+
+.coming-soon-card h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 20px;
+}
+
+.coming-soon-card p {
+    font-size: 1.1rem;
+    color: #4a5568;
+    line-height: 1.6;
+}
+
 /* Chrome 背景修复 */
 body::before {
     content: '';
@@ -260,12 +556,66 @@ body::before {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     z-index: -1;
     pointer-events: none;
+    transition: background 0.5s ease;
+}
+
+/* 不同工具页面的背景色 - 提高饱和度 */
+body[data-tool="fuel-calculator"]::before {
+    background: linear-gradient(135deg, #9bb4ff 0%, #6a4c93 100%);
+}
+
+body[data-tool="coming-soon"]::before {
+    background: linear-gradient(135deg, #ffd4b8 0%, #e8a8a8 100%);
+}
+
+/* 为未来工具预留的背景色 */
+body[data-tool="calculator"]::before {
+    background: linear-gradient(135deg, #a8e6a8 0%, #6a936a 100%);
+}
+
+body[data-tool="converter"]::before {
+    background: linear-gradient(135deg, #e6a8e6 0%, #936a93 100%);
+}
+
+body[data-tool="generator"]::before {
+    background: linear-gradient(135deg, #a8e6e6 0%, #6a9393 100%);
 }
 
 
 
 /* 响应式设计 */
 @media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 20px 0;
+    }
+    
+    .main-content-wrapper {
+        margin-left: 0;
+    }
+    
+    .sidebar-header {
+        padding: 0 20px 20px;
+    }
+    
+    .sidebar-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .menu-item {
+        padding: 12px 20px;
+    }
+    
+    .sidebar-footer {
+        padding: 15px 20px;
+    }
+    
     .main-content {
         grid-template-columns: 1fr;
         gap: 20px;
