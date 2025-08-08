@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>油耗电耗计算器</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-calculator"></i> 油耗电耗计算器</h1>
+            <p class="subtitle">计算汽油车与电动车的每公里花费对比</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <div class="card">
+                    <h2><i class="fas fa-gas-pump"></i> 汽油车参数</h2>
+                    <div class="input-group">
+                        <label for="gasPrice">95号汽油单价 (元/L)</label>
+                        <input type="number" id="gasPrice" value="8.5" step="0.1" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="gasConsumption">百公里油耗 (L)</label>
+                        <input type="number" id="gasConsumption" value="8" step="0.1" min="0">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-charging-station"></i> 电动车参数</h2>
+                    <div class="input-group">
+                        <label for="electricPrice">家用充电电费 (元/kWh)</label>
+                        <input type="number" id="electricPrice" value="0.5" step="0.01" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="electricConsumptionMin">百公里电耗最小值 (kWh)</label>
+                        <input type="number" id="electricConsumptionMin" value="12" step="0.1" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="electricConsumptionMax">百公里电耗最大值 (kWh)</label>
+                        <input type="number" id="electricConsumptionMax" value="14" step="0.1" min="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="card results-card">
+                    <h2><i class="fas fa-chart-line"></i> 计算结果</h2>
+                    
+                    <div class="result-item">
+                        <div class="result-label">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>汽油车每公里花费</span>
+                        </div>
+                        <div class="result-value" id="gasCost">¥0.68</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">
+                            <i class="fas fa-charging-station"></i>
+                            <span>电动车每公里花费</span>
+                        </div>
+                        <div class="result-value" id="electricCost">¥0.06 - ¥0.07</div>
+                    </div>
+
+                    <div class="comparison-section">
+                        <h3>成本对比</h3>
+                        <div class="comparison-bar">
+                            <div class="bar-label">汽油车</div>
+                            <div class="bar-container">
+                                <div class="bar gas-bar" id="gasBar"></div>
+                                <span class="bar-value" id="gasBarValue">¥0.68</span>
+                            </div>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="bar-label">电动车</div>
+                            <div class="bar-container">
+                                <div class="bar electric-bar" id="electricBar"></div>
+                                <span class="bar-value" id="electricBarValue">¥0.06-0.07</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="savings-section">
+                        <div class="savings-item">
+                            <i class="fas fa-piggy-bank"></i>
+                            <span>每公里节省</span>
+                            <span class="savings-value" id="savingsPerKm">¥0.61</span>
+                        </div>
+                        <div class="savings-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>年节省 (按1万公里/年)</span>
+                            <span class="savings-value" id="savingsPerYear">¥6,100</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 油耗电耗计算器 | 数据仅供参考，实际费用可能因地区、车型等因素而异</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
